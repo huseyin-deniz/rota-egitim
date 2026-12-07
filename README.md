@@ -20,6 +20,29 @@ Erken çocukluk döneminde yapılan standart testler çocukları tek bir skorla 
 
 ---
 
+## Sistem Mimarisi
+
+```mermaid
+flowchart LR
+    subgraph Classroom["Sınıf İçi Deneyim (Akıllı Tahta)"]
+        A["8 Öğrenme Alanı\n32 Etkileşimli Sahne"] --> B["Web Speech TTS &\nWeb Audio Sentezi"]
+        A --> C["Sahneye Özel\nGözlem Çekmecesi"]
+    end
+
+    subgraph Engine["Kanıt & Rehberlik Motoru (Next.js / TypeScript)"]
+        C --> D["Kanıt Tabanlı\nÖlçüm Motoru"]
+        D --> E[("Tarayıcı Yerel\nDepolama (localStorage)")]
+        E --> F["7+ Yaş Sokratik Rehber\n(Gemini Flash + Yerel Yedek)"]
+    end
+
+    subgraph Views["Paydaş Görünümleri"]
+        E --> G["Öğretmen Paneli &\nÖğrenme Haritası"]
+        E --> H["Veli Raporu &\nEv Oyunları"]
+    end
+```
+
+---
+
 ## Teknoloji Yığını
 
 - **Frontend:** Next.js 15 (App Router, Static Export), React 19, TypeScript, Tailwind CSS v4
